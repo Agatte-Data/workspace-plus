@@ -10,6 +10,7 @@ unset($_SESSION['erreur']); // le message ne s'affiche qu'une fois
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connexion - WorkSpace+</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/accueil.js" defer></script>
 </head>
 <body>
   <header>WorkSpace+</header>

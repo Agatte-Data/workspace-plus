@@ -7,3 +7,28 @@ label { display: grid; gap: 4px; }
 input, button { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cfd9e8; }
 button { background: #17365d; color: #fff; cursor: pointer; }
 .erreur { color: #b3261e; margin: 0; }
+
+.accueil { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end;
+  background: #0b1d3a center / cover; color: #fff; text-align: center; }
+.accueil-texte { width: 100%; padding: 32px 24px; }
+.accueil h2 { font-size: clamp(32px, 8vw, 56px); margin: 0; }
+
+.app main { max-width: 980px; }
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.entete button { background: #fff; color: #17365d; font-size: 14px; }
+.menu { display: flex; gap: 6px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #cfd9e8; }
+.menu a { padding: 8px 14px; border-radius: 6px; color: #17365d; text-decoration: none; }
+.menu a.actif { background: #dfebfc; font-weight: bold; }
+@media (max-width: 600px) {
+  .menu { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+}
+
+.bouton { display: inline-block; padding: 10px 16px; border-radius: 6px; background: #17365d; color: #fff; text-decoration: none; }
+.grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.photo { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; }
+
+.grande { height: clamp(200px, 40vw, 380px); }
+ul.carte { list-style-position: inside; }
+
+select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cfd9e8; }
+.filtres { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; margin-bottom: 16px; }

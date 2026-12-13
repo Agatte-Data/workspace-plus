@@ -45,11 +45,16 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | Fichier | Rôle |
 |---|---|
 | `index.php` | Page de connexion |
-| `demandeur.php` | Espace du demandeur |
+| `demandeur.php` | Tableau de bord du demandeur |
+| `salles.php` | Catalogue des salles et filtres de recherche |
+| `salle.php` | Détails et disponibilités d'une salle |
 | `gestionnaire.php` | Espace du gestionnaire |
 | `administrateur.php` | Espace de l'administrateur |
+| `inclus/entete.php` | En-tête et menu communs du demandeur |
+| `inclus/pied.php` | Fin commune des pages |
+| `inclus/.htaccess` | Interdit l'accès au dossier depuis le navigateur |
 | `css/style.css` | Apparence des pages |
-| `js/` | Scripts JavaScript (vide pour le moment) |
+| `js/accueil.js` | Écran d'accueil avec diaporama |
 | `images/salles/` | Photos des salles |
 
 ## Nommage
