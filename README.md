@@ -1,12 +1,60 @@
 # WorkSpace+
-Application de réservation de salles.
+Application web de réservation de salles (PHP, MySQL, XAMPP).
 
 ## Lancement
-1. Importer database/workspace_plus.sql dans phpMyAdmin
-2. Copier config/database.example.php en config/database.php
-3. Démarrer Apache et MySQL dans XAMPP
+1. Placer le dossier `workspace-plus` dans `C:\xampp\htdocs`
+2. Démarrer Apache et MySQL dans le XAMPP Control Panel
+3. Importer `database/workspace_plus.sql` dans phpMyAdmin
+4. Copier `config/database.example.php` sous le nom `config/database.php`
+5. Ouvrir http://localhost/workspace-plus/public/
+
+## Comptes de démonstration (mot de passe : demo123)
+- demandeur@demo.cm
+- gestionnaire@demo.cm
+- admin@demo.cm
+
+## Structure du projet
+
+### Racine
+| Fichier | Rôle |
+|---|---|
+| `README.md` | Présentation et guide du projet |
+| `.gitignore` | Liste les fichiers que Git doit ignorer |
+
+### api/ (traitements côté serveur)
+| Fichier | Rôle |
+|---|---|
+| `securite.php` | Ouvre la session, gère le jeton et contrôle les rôles |
+| `connexion.php` | Vérifie les identifiants et redirige selon le rôle |
+| `deconnexion.php` | Détruit la session |
+
+### config/ (connexion à la base)
+| Fichier | Rôle |
+|---|---|
+| `database.php` | Réglages réels de connexion, non partagé avec Git |
+| `database.example.php` | Modèle à copier pour créer `database.php` |
+| `.htaccess` | Interdit l'accès au dossier depuis le navigateur |
+
+### database/ (base de données)
+| Fichier | Rôle |
+|---|---|
+| `workspace_plus.sql` | Crée les tables, les règles automatiques et les données de démonstration |
+| `.htaccess` | Interdit l'accès au dossier depuis le navigateur |
+
+### public/ (pages vues par l'utilisateur)
+| Fichier | Rôle |
+|---|---|
+| `index.php` | Page de connexion |
+| `demandeur.php` | Espace du demandeur |
+| `gestionnaire.php` | Espace du gestionnaire |
+| `administrateur.php` | Espace de l'administrateur |
+| `css/style.css` | Apparence des pages |
+| `js/` | Scripts JavaScript (vide pour le moment) |
+| `images/salles/` | Photos des salles |
 
 ## Nommage
-SQL : date_inscription | PHP/JS : annulerDemande()
-Classes : DemandeReservation | Fichiers PHP : liste_salles.php
-CSS : bouton-refus
+- SQL : `date_inscription`
+- PHP et JavaScript : `annulerDemande()`
+- Classes : `DemandeReservation`
+- Fichiers PHP : `liste_salles.php`
+- CSS : `bouton-refus`

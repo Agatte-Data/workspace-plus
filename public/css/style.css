@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f8; color: #14243d; font: 16px/1.5 "Trebuchet MS", Verdana, sans-serif; }
+header { background: #17365d; color: #fff; padding: 14px 20px; font-size: 20px; font-weight: bold; }
+main { max-width: 440px; margin: auto; padding: 20px; }
+.carte { background: #fff; border: 1px solid #cfd9e8; border-radius: 10px; padding: 18px; display: grid; gap: 12px; }
+label { display: grid; gap: 4px; }
+input, button { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cfd9e8; }
+button { background: #17365d; color: #fff; cursor: pointer; }
+.erreur { color: #b3261e; margin: 0; }
