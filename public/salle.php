@@ -74,4 +74,5 @@ require __DIR__ . '/inclus/entete.php';
     <?php endforeach; ?>
   </ul>
 <?php endif; ?>
+<p><a class="bouton" href="reservation.php?salle=<?= $id ?>&amp;date=<?= $date ?>">Réserver cette salle</a></p>
 <?php require __DIR__ . '/inclus/pied.php'; ?>

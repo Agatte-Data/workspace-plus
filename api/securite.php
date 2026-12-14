@@ -24,7 +24,7 @@ function exigerRole(string $role): array {
     $requete->execute([$_SESSION['id'] ?? 0]);
     $compte = $requete->fetch();
     if (!$compte) {
-        header('Location: index.php');
+        header('Location: ../public/index.php');
         exit;
     }
     if ($compte['role'] !== $role) {

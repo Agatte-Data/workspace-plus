@@ -27,6 +27,7 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `securite.php` | Ouvre la session, gère le jeton et contrôle les rôles |
 | `connexion.php` | Vérifie les identifiants et redirige selon le rôle |
 | `deconnexion.php` | Détruit la session |
+| `reserver.php` | Contrôle et enregistre une demande de réservation |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -56,6 +57,7 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `css/style.css` | Apparence des pages |
 | `js/accueil.js` | Écran d'accueil avec diaporama |
 | `images/salles/` | Photos des salles |
+| `reservation.php` | Formulaire de demande de réservation |
 
 ## Nommage
 - SQL : `date_inscription`

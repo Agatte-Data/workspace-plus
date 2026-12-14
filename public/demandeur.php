@@ -23,6 +23,10 @@ $pageActive = 'demandeur.php';
 require __DIR__ . '/inclus/entete.php';
 ?>
 <h1>Bonjour <?= htmlspecialchars($compte['nom']) ?></h1>
+<?php if (isset($_SESSION['succes'])): ?>
+  <p class="succes"><?= htmlspecialchars($_SESSION['succes']) ?></p>
+  <?php unset($_SESSION['succes']); ?>
+<?php endif; ?>
 <p><a class="bouton" href="salles.php">Rechercher une salle</a></p>
 <p><a href="notifications.php">Notifications non lues : <?= $nonLues ?></a></p>
 

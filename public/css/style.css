@@ -32,3 +32,5 @@ ul.carte { list-style-position: inside; }
 
 select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cfd9e8; }
 .filtres { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; margin-bottom: 16px; }
+
+.succes { background: #dff3e8; color: #17714a; padding: 12px; border-radius: 6px; }
