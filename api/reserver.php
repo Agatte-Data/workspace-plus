@@ -3,11 +3,15 @@ require __DIR__ . '/securite.php';
 $compte = exigerRole('Demandeur');
 verifierJeton();
 
+// Un id rempli signifie « modification »
+$id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT) ?: null;
+
 // Garde la saisie et revient au formulaire avec un message
 function refuser(string $message): void {
+    global $id;
     $_SESSION['erreur'] = $message;
     $_SESSION['saisie'] = $_POST;
-    header('Location: ../public/reservation.php');
+    header('Location: ../public/reservation.php' . ($id ? "?id=$id" : ''));
     exit;
 }
 function lire(string $nom): string {
@@ -48,13 +52,37 @@ if ($effectif === false || $effectif < 1 || $effectif > $capacite) {
     refuser("Le nombre de participants doit être entre 1 et $capacite.");
 }
 
-// Les conflits et indisponibilités sont vérifiés par le trigger, au moment même de l'ajout
-try {
+if ($id) {
+    // On ne modifie que SA demande, tant qu'elle est en attente
     $requete = $pdo->prepare(
-        'INSERT INTO demande_reservation
-         (date_reservation, heure_debut, heure_fin, motif, effectif, demandeur_id, salle_id)
-         VALUES (?, ?, ?, ?, ?, ?, ?)');
-    $requete->execute([$date, $debut, $fin, $motif, $effectif, $compte['id'], $salleId]);
+        "SELECT 1 FROM demande_reservation
+         WHERE id = ? AND demandeur_id = ? AND statut = 'En attente'");
+    $requete->execute([$id, $compte['id']]);
+    if (!$requete->fetchColumn()) {
+        $_SESSION['succes'] = 'Cette demande ne peut pas être modifiée.';
+        header('Location: ../public/demandeur.php');
+        exit;
+    }
+}
+
+$valeurs = [$date, $debut, $fin, $motif, $effectif, $salleId];
+
+// Les conflits et indisponibilités sont vérifiés par les triggers, au moment même de l'écriture
+try {
+    if ($id) {
+        $requete = $pdo->prepare(
+            'UPDATE demande_reservation
+             SET date_reservation = ?, heure_debut = ?, heure_fin = ?, motif = ?, effectif = ?, salle_id = ?
+             WHERE id = ? AND demandeur_id = ?');
+        array_push($valeurs, $id, $compte['id']);
+    } else {
+        $requete = $pdo->prepare(
+            'INSERT INTO demande_reservation
+             (date_reservation, heure_debut, heure_fin, motif, effectif, salle_id, demandeur_id)
+             VALUES (?, ?, ?, ?, ?, ?, ?)');
+        $valeurs[] = $compte['id'];
+    }
+    $requete->execute($valeurs);
 } catch (PDOException $e) {
     if ($e->getCode() !== '45000') {
         throw $e;
@@ -63,5 +91,7 @@ try {
     refuser(preg_replace('/^RG\d+ : /', '', $e->errorInfo[2]));
 }
 
-$_SESSION['succes'] = 'Demande envoyée. Elle est en attente de décision.';
+$_SESSION['succes'] = $id
+    ? 'Demande modifiée. Elle reste en attente de décision.'
+    : 'Demande envoyée. Elle est en attente de décision.';
 header('Location: ../public/demandeur.php');
