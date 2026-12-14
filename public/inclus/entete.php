@@ -1,11 +1,19 @@
 <?php
 // Attend les variables $titre, $pageActive et $compte
-$menu = [
-    'demandeur.php'     => 'Accueil',
-    'salles.php'        => 'Salles',
-    'mes_demandes.php'  => 'Mes demandes',
-    'notifications.php' => 'Notifications',
+$menus = [
+    'Demandeur' => [
+        'demandeur.php'     => 'Accueil',
+        'salles.php'        => 'Salles',
+        'mes_demandes.php'  => 'Mes demandes',
+        'notifications.php' => 'Notifications',
+    ],
+    'Gestionnaire' => [
+        'gestionnaire.php'     => 'Demandes',
+        'planning.php'         => 'Planning',
+        'indisponibilites.php' => 'Indisponibilités',
+    ],
 ];
+$menu = $menus[$compte['role']] ?? [];
 ?>
 <!doctype html>
 <html lang="fr">

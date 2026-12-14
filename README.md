@@ -29,6 +29,8 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `deconnexion.php` | Détruit la session |
 | `reserver.php` | Contrôle, puis enregistre ou modifie une demande |
 | `annuler.php` | Annule une demande en attente |
+| `traiter.php` | Accepte ou refuse une demande |
+| `indisponibilite.php` | Enregistre une indisponibilité |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -61,6 +63,9 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `reservation.php` | Formulaire de demande de réservation |
 | `mes_demandes.php` | Liste des demandes et de leurs statuts |
 | `demande.php` | Détail, modification et annulation d'une demande |
+| `traiter.php` | Détail d'une demande pour le gestionnaire |
+| `indisponibilites.php` | Déclaration et liste des indisponibilités |
+| `planning.php` | Planning journalier des salles |
 
 ## Nommage
 - SQL : `date_inscription`
