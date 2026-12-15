@@ -57,3 +57,10 @@ select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cf
 .grille details form.carte button { grid-column: 1 / -1; }
 
 .non-lue { border-left: 5px solid #f2a93b; }
+
+.champ-mdp { position: relative; display: block; }
+.champ-mdp input { width: 100%; padding-right: 48px; }
+.champ-mdp button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: flex; padding: 6px; border: 0; background: transparent; color: #56667f; }
+.champ-mdp button.visible { color: #c65d00; }
+.champ-mdp input::-ms-reveal { display: none; }

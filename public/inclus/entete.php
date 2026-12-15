@@ -40,6 +40,7 @@ if (isset($menu['notifications.php'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($titre) ?> - WorkSpace+</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/mot_de_passe.js" defer></script>
 </head>
 <body class="app">
   <header class="entete">
