@@ -34,6 +34,7 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `utilisateur.php` | Gère les comptes et les rôles |
 | `referentiel.php` | Gère les bâtiments et les équipements |
 | `salle.php` | Gère les salles et leurs photos |
+| `notification.php` | Marque les notifications comme lues |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -73,6 +74,7 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `equipements.php` | Gestion des équipements |
 | `gestion_salles.php` | Administration des salles |
 | `reservations.php` | Consultation de toutes les réservations |
+| `notifications.php` | Liste des notifications |
 
 ## Nommage
 - SQL : `date_inscription`

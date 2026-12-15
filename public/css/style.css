@@ -55,3 +55,5 @@ select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cf
 }
 .grille details form.carte fieldset,
 .grille details form.carte button { grid-column: 1 / -1; }
+
+.non-lue { border-left: 5px solid #f2a93b; }

@@ -11,6 +11,7 @@ $menus = [
         'gestionnaire.php'     => 'Demandes',
         'planning.php'         => 'Planning',
         'indisponibilites.php' => 'Indisponibilités',
+        'notifications.php'    => 'Notifications',
     ],
     'Administrateur' => [
         'administrateur.php' => 'Utilisateurs',
@@ -21,6 +22,16 @@ $menus = [
     ],
 ];
 $menu = $menus[$compte['role']] ?? [];
+
+// Nombre de notifications non lues, affiché dans le menu
+if (isset($menu['notifications.php'])) {
+    $compteur = $pdo->prepare('SELECT COUNT(*) FROM notification WHERE utilisateur_id = ? AND lue = 0');
+    $compteur->execute([$compte['id']]);
+    $total = $compteur->fetchColumn();
+    if ($total > 0) {
+        $menu['notifications.php'] .= " ($total)";
+    }
+}
 ?>
 <!doctype html>
 <html lang="fr">
