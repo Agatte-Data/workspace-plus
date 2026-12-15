@@ -89,6 +89,8 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 ### stockage/ (reinitialisation du mot de passe)
 | `emails.log` | E-mails simulés, protégés et ignorés par Git |
 
+
+
 ## Nommage
 - SQL : `date_inscription`
 - PHP et JavaScript : `annulerDemande()`

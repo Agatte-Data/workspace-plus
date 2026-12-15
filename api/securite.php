@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Africa/Douala');
 // Chargé par toutes les pages : ouvre la session et contrôle les accès
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
