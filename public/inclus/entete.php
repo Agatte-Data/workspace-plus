@@ -12,6 +12,13 @@ $menus = [
         'planning.php'         => 'Planning',
         'indisponibilites.php' => 'Indisponibilités',
     ],
+    'Administrateur' => [
+        'administrateur.php' => 'Utilisateurs',
+        'batiments.php'      => 'Bâtiments',
+        'gestion_salles.php' => 'Salles',
+        'equipements.php'    => 'Équipements',
+        'reservations.php'   => 'Réservations',
+    ],
 ];
 $menu = $menus[$compte['role']] ?? [];
 ?>

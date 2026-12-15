@@ -1,5 +1,5 @@
 # WorkSpace+
-Application web de réservation de salles (PHP, MySQL, XAMPP).
+Application web de réservation de salles de réunion, de salles de cours et d'espaces de travail. Elle facilite la recherche, la réservation, la planification et la gestion des espaces disponibles. (PHP, MySQL, XAMPP).
 
 ## Lancement
 1. Placer le dossier `workspace-plus` dans `C:\xampp\htdocs`
@@ -31,6 +31,9 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `annuler.php` | Annule une demande en attente |
 | `traiter.php` | Accepte ou refuse une demande |
 | `indisponibilite.php` | Enregistre une indisponibilité |
+| `utilisateur.php` | Gère les comptes et les rôles |
+| `referentiel.php` | Gère les bâtiments et les équipements |
+| `salle.php` | Gère les salles et leurs photos |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -66,6 +69,10 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `traiter.php` | Détail d'une demande pour le gestionnaire |
 | `indisponibilites.php` | Déclaration et liste des indisponibilités |
 | `planning.php` | Planning journalier des salles |
+| `batiments.php` | Gestion des bâtiments |
+| `equipements.php` | Gestion des équipements |
+| `gestion_salles.php` | Administration des salles |
+| `reservations.php` | Consultation de toutes les réservations |
 
 ## Nommage
 - SQL : `date_inscription`

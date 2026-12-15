@@ -38,3 +38,20 @@ select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cf
 .statut-attente { color: #c65d00; font-weight: bold; }
 .statut-confirmee { color: #17714a; font-weight: bold; }
 .statut-refusee, .statut-annulee { color: #b3261e; font-weight: bold; }
+
+/* Cartes dans une grille : rien ne doit déborder */
+.grille { align-items: start; }
+.grille > * { min-width: 0; }
+.grille .carte { grid-template-columns: minmax(0, 1fr); }
+.grille input:not([type="checkbox"]), .grille select { width: 100%; min-width: 0; }
+.grille fieldset { min-width: 0; border: 1px solid #cfd9e8; border-radius: 6px; }
+.grille fieldset span { display: inline-block; margin-right: 12px; white-space: nowrap; }
+
+/* Une carte dont le formulaire est ouvert prend toute la largeur */
+.grille > article:has(details[open]) { grid-column: 1 / -1; }
+.grille details form.carte {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 10px;
+}
+.grille details form.carte fieldset,
+.grille details form.carte button { grid-column: 1 / -1; }
