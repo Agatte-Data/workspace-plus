@@ -36,6 +36,9 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `salle.php` | Gère les salles et leurs photos |
 | `notification.php` | Marque les notifications comme lues |
 | `inscription.php` | Crée un compte Demandeur, actif immédiatement |
+| `oubli.php` | Crée un lien de réinitialisation |
+| `reinitialiser.php` | Enregistre le nouveau mot de passe |
+| `envoyer_email.php` | Envoi d'e-mail (simulé pour le moment) |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -77,6 +80,11 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `reservations.php` | Consultation de toutes les réservations |
 | `notifications.php` | Liste des notifications |
 | `inscription.php` | Formulaire de création de compte |
+| `mot_de_passe_oublie.php` | Demande de lien |
+| `reinitialiser.php` | Saisie du nouveau mot de passe |
+
+### stockage/ 
+| `emails.log` | E-mails simulés, protégés et ignorés par Git |
 
 ## Nommage
 - SQL : `date_inscription`

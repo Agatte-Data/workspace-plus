@@ -28,6 +28,7 @@ unset($_SESSION['erreur']); // le message ne s'affiche qu'une fois
       <?php if ($erreur): ?><p class="erreur"><?= htmlspecialchars($erreur) ?></p><?php endif; ?>
       <button>Se connecter</button>
       <a href="inscription.php">Créer un compte</a>
+      <a href="mot_de_passe_oublie.php">Mot de passe oublié ?</a>
     </form>
   </main>
 </body>
