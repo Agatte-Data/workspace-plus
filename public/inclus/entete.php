@@ -42,7 +42,7 @@ if (isset($menu['notifications.php'])) {
   <link rel="stylesheet" href="css/style.css">
   <script src="js/mot_de_passe.js" defer></script>
 </head>
-<body class="app">
+<body class="app role-<?= strtolower(htmlspecialchars($compte['role'], ENT_QUOTES, 'UTF-8')) ?>">
   <header class="entete">
     <span>WorkSpace+</span>
     <form method="post" action="../api/deconnexion.php">

@@ -64,3 +64,173 @@ select { font: inherit; padding: 10px; border-radius: 6px; border: 1px solid #cf
   display: flex; padding: 6px; border: 0; background: transparent; color: #56667f; }
 .champ-mdp button.visible { color: #c65d00; }
 .champ-mdp input::-ms-reveal { display: none; }
+
+
+/* PIED DE PAGE - WORKSPACE+ */
+.footer-app {
+    width: 100%;
+    background-color: #14243A;
+    color: #FFFFFF;
+    padding: 28px 20px 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.footer-contenu {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-contenu h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+}
+
+.footer-contenu p {
+    font-size: 14px;
+    color: #B8C8D9;
+    margin: 0 0 20px;
+    line-height: 1.6;
+}
+
+.footer-separateur {
+    width: 100%;
+    max-width: 500px;
+    height: 1px;
+    background-color: #40536A;
+    margin: 0 auto 15px;
+}
+
+.footer-contenu small {
+    font-size: 12px;
+    color: #A9BCD2;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 600px) {
+    .footer-app {
+        padding: 24px 15px 18px;
+        margin-top: 30px;
+    }
+
+    .footer-contenu h2 {
+        font-size: 20px;
+    }
+
+    .footer-contenu p {
+        font-size: 13px;
+    }
+
+    .footer-contenu small {
+        font-size: 11px;
+    }
+}
+
+
+/* POSITIONNEMENT GLOBAL - STICKY FOOTER */
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+.footer-app {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+/* ARRIÈRE-PLANS SELON LE RÔLE */
+.app main {
+    max-width: none;
+    margin: 0;
+    padding: 30px max(20px, calc((100% - 980px) / 2));
+    position: relative;
+    isolation: isolate;
+}
+
+/* Image du demandeur */
+.role-demandeur main::before {
+    background-image:
+        linear-gradient(rgba(136, 169, 218, 0.82), rgba(238, 242, 248, 0.15)),
+        url("../images/arriere_plan/fond_demandeur.jpg");
+}
+
+/* Image du gestionnaire */
+.role-gestionnaire main::before {
+    background-image:
+        linear-gradient(rgba(136, 169, 218, 0.82), rgba(238, 242, 248, 0.15)),
+        url("../images/arriere_plan/fond_gestionnaire.jpg");
+}
+
+/* Image de l'administrateur */
+.role-administrateur main::before {
+    background-image:
+        linear-gradient(rgba(136, 169, 218, 0.82), rgba(238, 242, 248, 0.15)),
+        url("../images/arriere_plan/fond_administrateur.jpg");
+}
+
+/* Affichage commun des images */
+.role-demandeur main::before,
+.role-gestionnaire main::before,
+.role-administrateur main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* ========================================
+   ARRIÈRE-PLAN - PAGE DE CONNEXION
+======================================== */
+
+.connexion main {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 30px 20px;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Image de fond */
+.connexion main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            rgba(136, 169, 218, 0.82),
+            rgba(238, 242, 248, 0.15)
+        ),
+        url("../images/arriere_plan/fond_connexion.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Garder le contenu de connexion centré */
+.connexion main > h1,
+.connexion main > p,
+.connexion main > form {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}

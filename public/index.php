@@ -13,7 +13,7 @@ unset($_SESSION['erreur']); // le message ne s'affiche qu'une fois
   <script src="js/mot_de_passe.js" defer></script>
   <script src="js/accueil.js" defer></script>
 </head>
-<body>
+<body class="connexion">
   <header>WorkSpace+</header>
   <main>
     <h1>Réservez une salle sans conflit</h1>
@@ -30,6 +30,4 @@ unset($_SESSION['erreur']); // le message ne s'affiche qu'une fois
       <a href="inscription.php">Créer un compte</a>
       <a href="mot_de_passe_oublie.php">Mot de passe oublié ?</a>
     </form>
-  </main>
-</body>
-</html>
+<?php require __DIR__ . '/inclus/pied.php'; ?>

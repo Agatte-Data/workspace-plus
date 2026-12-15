@@ -39,6 +39,7 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `oubli.php` | Crée un lien de réinitialisation |
 | `reinitialiser.php` | Enregistre le nouveau mot de passe |
 | `envoyer_email.php` | Envoi d'e-mail (simulé pour le moment) |
+| `PHPMailer/` | Bibliothèque d'envoi d'e-mails |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -46,6 +47,8 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `database.php` | Réglages réels de connexion, non partagé avec Git |
 | `database.example.php` | Modèle à copier pour créer `database.php` |
 | `.htaccess` | Interdit l'accès au dossier depuis le navigateur |
+| `mail.php` | Identifiants Gmail, ignorés par Git |
+| `mail.example.php` | Modèle de configuration e-mail |
 
 ### database/ (base de données)
 | Fichier | Rôle |
@@ -83,7 +86,7 @@ Application web de réservation de salles de réunion, de salles de cours et d'e
 | `mot_de_passe_oublie.php` | Demande de lien |
 | `reinitialiser.php` | Saisie du nouveau mot de passe |
 
-### stockage/ 
+### stockage/ (reinitialisation du mot de passe)
 | `emails.log` | E-mails simulés, protégés et ignorés par Git |
 
 ## Nommage
