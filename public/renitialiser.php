@@ -18,7 +18,7 @@ unset($_SESSION['erreur']);
   <link rel="stylesheet" href="css/style.css">
   <script src="js/mot_de_passe.js" defer></script>
 </head>
-<body>
+<body class="connexion">
   <header>WorkSpace+</header>
   <main>
     <h1>Nouveau mot de passe</h1>
@@ -36,5 +36,6 @@ unset($_SESSION['erreur']);
       </form>
     <?php endif; ?>
   </main>
+  <?php require __DIR__ . '/inclus/pied.php'; ?>
 </body>
 </html>

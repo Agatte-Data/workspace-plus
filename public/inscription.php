@@ -13,7 +13,7 @@ unset($_SESSION['erreur'], $_SESSION['saisie']);
   <link rel="stylesheet" href="css/style.css">
   <script src="js/mot_de_passe.js" defer></script>
 </head>
-<body>
+<body class="connexion">
   <header>WorkSpace+</header>
   <main>
     <h1>Créer un compte</h1>
@@ -28,5 +28,6 @@ unset($_SESSION['erreur'], $_SESSION['saisie']);
       <a href="index.php">J’ai déjà un compte</a>
     </form>
   </main>
+  <?php require __DIR__ . '/inclus/pied.php'; ?>
 </body>
 </html>

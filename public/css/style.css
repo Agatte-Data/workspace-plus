@@ -195,9 +195,7 @@ main {
     pointer-events: none;
 }
 
-/* ========================================
-   ARRIÈRE-PLAN - PAGE DE CONNEXION
-======================================== */
+/* ARRIÈRE-PLAN - PAGE DE CONNEXION */
 
 .connexion main {
     max-width: none;
@@ -233,4 +231,52 @@ main {
     max-width: 440px;
     margin-left: auto;
     margin-right: auto;
+}
+
+img { max-width: 100%; }
+.carte, .carte * { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main { padding: 12px; }
+  button, .bouton, input, select { min-height: 44px; }
+  .entete { flex-wrap: wrap; }
+}
+
+/* STYLE COMMUN : CONNEXION, INSCRIPTION ET REINITIALISATION */
+
+.connexion main {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 30px 20px;
+    position: relative;
+    isolation: isolate;
+}
+
+.connexion main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            rgba(136, 169, 218, 0.82),
+            rgba(238, 242, 248, 0.15)
+        ),
+        url("../images/arriere_plan/fond_connexion.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.connexion main > h1,
+.connexion main > p,
+.connexion main > form {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.connexion main > form {
+    width: 100%;
 }

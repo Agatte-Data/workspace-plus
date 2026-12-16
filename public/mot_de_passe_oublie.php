@@ -9,7 +9,7 @@ require __DIR__ . '/../api/securite.php';
   <title>Mot de passe oublié - WorkSpace+</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="connexion">
   <header>WorkSpace+</header>
   <main>
     <h1>Mot de passe oublié</h1>
@@ -20,5 +20,6 @@ require __DIR__ . '/../api/securite.php';
       <a href="index.php">Retour à la connexion</a>
     </form>
   </main>
+  <?php require __DIR__ . '/inclus/pied.php'; ?>
 </body>
 </html>

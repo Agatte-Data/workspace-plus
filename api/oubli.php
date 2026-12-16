@@ -4,7 +4,7 @@ require __DIR__ . '/envoyer_email.php';
 verifierJeton();
 
 // Adresse fixée par nous : ne jamais la déduire de la requête du visiteur
-const ADRESSE_SITE = 'http://localhost/workspace-plus/public/';
+const ADRESSE_SITE = 'http://localhost/WorkSpace-plus/public/';
 
 $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
 $requete = $pdo->prepare('SELECT id, nom, email FROM utilisateur WHERE email = ? AND actif = 1');
