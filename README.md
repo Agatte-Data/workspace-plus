@@ -1,5 +1,5 @@
 # WorkSpace+
-Application web de réservation de salles (PHP, MySQL, XAMPP).
+Application web de réservation de salles de réunion, de salles de cours et d'espaces de travail. Elle facilite la recherche, la réservation, la planification et la gestion des espaces disponibles. (PHP, MySQL, XAMPP).
 
 ## Lancement
 1. Placer le dossier `workspace-plus` dans `C:\xampp\htdocs`
@@ -31,6 +31,15 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `annuler.php` | Annule une demande en attente |
 | `traiter.php` | Accepte ou refuse une demande |
 | `indisponibilite.php` | Enregistre une indisponibilité |
+| `utilisateur.php` | Gère les comptes et les rôles |
+| `referentiel.php` | Gère les bâtiments et les équipements |
+| `salle.php` | Gère les salles et leurs photos |
+| `notification.php` | Marque les notifications comme lues |
+| `inscription.php` | Crée un compte Demandeur, actif immédiatement |
+| `oubli.php` | Crée un lien de réinitialisation |
+| `reinitialiser.php` | Enregistre le nouveau mot de passe |
+| `envoyer_email.php` | Envoi d'e-mail (simulé pour le moment) |
+| `PHPMailer/` | Bibliothèque d'envoi d'e-mails |
 
 ### config/ (connexion à la base)
 | Fichier | Rôle |
@@ -38,6 +47,8 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `database.php` | Réglages réels de connexion, non partagé avec Git |
 | `database.example.php` | Modèle à copier pour créer `database.php` |
 | `.htaccess` | Interdit l'accès au dossier depuis le navigateur |
+| `mail.php` | Identifiants Gmail, ignorés par Git |
+| `mail.example.php` | Modèle de configuration e-mail |
 
 ### database/ (base de données)
 | Fichier | Rôle |
@@ -66,6 +77,19 @@ Application web de réservation de salles (PHP, MySQL, XAMPP).
 | `traiter.php` | Détail d'une demande pour le gestionnaire |
 | `indisponibilites.php` | Déclaration et liste des indisponibilités |
 | `planning.php` | Planning journalier des salles |
+| `batiments.php` | Gestion des bâtiments |
+| `equipements.php` | Gestion des équipements |
+| `gestion_salles.php` | Administration des salles |
+| `reservations.php` | Consultation de toutes les réservations |
+| `notifications.php` | Liste des notifications |
+| `inscription.php` | Formulaire de création de compte |
+| `mot_de_passe_oublie.php` | Demande de lien |
+| `reinitialiser.php` | Saisie du nouveau mot de passe |
+
+### stockage/ (reinitialisation du mot de passe)
+| `emails.log` | E-mails simulés, protégés et ignorés par Git |
+
+
 
 ## Nommage
 - SQL : `date_inscription`

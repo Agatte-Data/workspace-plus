@@ -1,1 +1,3 @@
 config/database.php
+stockage/emails.log
+config/mail.php

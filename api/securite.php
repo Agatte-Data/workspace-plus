@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Africa/Douala');
 // Chargé par toutes les pages : ouvre la session et contrôle les accès
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
@@ -16,7 +17,7 @@ function verifierJeton(): void {
     }
 }
 
-function exigerRole(string $role): array {
+function exigerRole(string ...$roles): array {
     global $pdo;
     header('Cache-Control: no-store');
     // Le rôle est relu dans la base : une désactivation agit immédiatement
@@ -27,7 +28,7 @@ function exigerRole(string $role): array {
         header('Location: ../public/index.php');
         exit;
     }
-    if ($compte['role'] !== $role) {
+    if (!in_array($compte['role'], $roles, true)) {
         http_response_code(403);
         exit('Accès interdit.');
     }

@@ -35,6 +35,9 @@ if (!formatValide($date, 'Y-m-d') || !formatValide($debut, 'H:i') || !formatVali
 if ($date < date('Y-m-d')) {
     refuser('La date ne peut pas être passée.');
 }
+if ($date === date('Y-m-d') && $debut < date('H:i')) {
+    refuser('Cette heure est déjà passée.');
+}
 if ($fin <= $debut) {
     refuser('L’heure de fin doit être après l’heure de début.');
 }

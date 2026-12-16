@@ -100,6 +100,14 @@ CREATE TABLE notification (
   FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id),
   FOREIGN KEY (demande_id) REFERENCES demande_reservation(id)
 );
+CREATE TABLE reinitialisation (
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  utilisateur_id INT NOT NULL,
+  cle_hash       CHAR(64) NOT NULL UNIQUE,
+  expire_le      DATETIME NOT NULL,
+  utilisee       BOOLEAN NOT NULL DEFAULT FALSE,
+  FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
+);
 
 -- 4. RÈGLES DE GESTION AUTOMATIQUES ----------------------------------------
 DELIMITER $$
